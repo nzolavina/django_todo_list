@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Todo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4><i class="fas fa-trash"></i> Delete Todo</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following todo?</p>
+                <div class="alert alert-info">
+                    <strong>{{ todo.title }}</strong>
+                    {% if todo.description %}
+                        <br><small>{{ todo.description }}</small>
+                    {% endif %}
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Yes, Delete
+                    </button>
+                    <a href="{% url 'todo_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
